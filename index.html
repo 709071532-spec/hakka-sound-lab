@@ -58,7 +58,25 @@
         </svg>
       </div>
     </section>
-    <!-- Lexicon -->
+    <section class="section shell" id="lexicon" aria-labelledby="lexicon-title">
+      <p class="eyebrow">LEXICON</p>
+      <h2 id="lexicon-title">客語拼音多語對照表</h2>
+      <p class="section-intro">收錄 32 筆四縣腔參考詞彙。英文欄提供翻譯，日文近似音僅供記憶輔助，不能取代標準客語發音。</p>
+      <div class="filters">
+        <label for="search">搜尋詞彙<input id="search" type="search" placeholder="例如：山歌、san go、morning、アンゾー" autocomplete="off"></label>
+        <label for="category">詞彙分類<select id="category"><option value="">全部分類</option></select></label>
+        <label for="verification">查證狀態<select id="verification"><option value="">全部狀態</option><option value="pending">AI 整理・待人工核對</option><option value="verified">已查證</option></select></label>
+        <button class="button ghost" type="button" id="clear">清除條件</button>
+      </div>
+      <p id="result-count" class="result-count" role="status"></p>
+      <div class="lex-table" role="table" aria-label="四縣腔詞彙與多語對照">
+        <div class="lex-head lex-row" role="row">
+          <div role="columnheader">客語詞彙</div><div role="columnheader">四縣腔拼音</div><div role="columnheader">漢語拼音</div><div role="columnheader">英文翻譯</div><div role="columnheader">日文對照</div><div role="columnheader">分類與查證</div>
+        </div>
+        <div id="vocabulary" role="rowgroup"></div>
+      </div>
+      <div id="empty" class="empty panel" hidden><p>沒有符合的詞彙，請試試其他關鍵字或調整篩選條件。</p><button type="button" class="button ghost" id="empty-clear">清除搜尋條件</button></div>
+    </section>
     <!-- Studio -->
     <!-- Prompt -->
     <section class="section shell" id="guide">
@@ -77,6 +95,13 @@
       <div><h3>資料來源與查證</h3><p>詞庫收錄 Gemini 系統分析附件中的 32 筆資料，目前全數標示為「AI 整理・待人工核對」。正式教學或錄音前，請逐筆查詢教育部《臺灣客語辭典》的四縣腔詞條與音檔。</p><a href="https://hakkadict.moe.edu.tw/">教育部《臺灣客語辭典》 ↗</a></div>
     </div>
   </footer>
+  <p id="copy-status" class="toast" role="status"></p>
+  <dialog id="manual-copy" aria-labelledby="copy-title">
+    <h2 id="copy-title">自動複製失敗</h2>
+    <p>請選取文字，再使用裝置的複製功能（Ctrl+C、⌘C 或長按）。</p>
+    <textarea id="manual-text" aria-label="待複製文字" rows="8" readonly></textarea>
+    <form method="dialog"><button type="submit" class="button">關閉</button></form>
+  </dialog>
   <script defer src="./js/data.js"></script>
   <script defer src="./js/app.js"></script>
 </body>
