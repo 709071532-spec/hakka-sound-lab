@@ -169,6 +169,7 @@ function renderSong() {
     return panel;
   }));
   byId("song-words").replaceChildren(...recommended.map((word) => element("li", describeWord(word))));
+  renderPrompt(theme, genre, mood, context, parts);
   outlineText = [theme.label + "／" + genre.label + "／" + mood.label + "／" + context.label,
     ...parts.map((part) => "[" + part.tag + "] " + part.label + "\n" + part.hint + "\n詞彙：" + part.words)].join("\n\n");
 }
@@ -190,3 +191,27 @@ byId("randomize").addEventListener("click", () => {
 });
 byId("copy-outline").addEventListener("click", (event) => copyText(outlineText, "歌詞大綱", event.currentTarget));
 renderSong();
+
+function renderPrompt(theme, genre, mood, context, parts) {
+  byId("style-prompt").value = [
+    "Language: Taiwanese Hakka language (Sixian Hakka dialect).",
+    "Music genre: " + genre.english + ".",
+    "Mood: " + mood.english + ".",
+    "Instruments: " + genre.instruments + ".",
+    "Vocal style: " + genre.vocals + ". Prioritize clear diction and natural Sixian phrasing.",
+    "Tempo: " + mood.bpm + " BPM.",
+    "Song structure: Intro → Verse → Chorus → Verse → Chorus → Bridge → Final Chorus → Outro.",
+    "Creative theme: " + theme.english + ".",
+    "Setting: " + context.english + ".",
+  ].join("\n");
+  const lyrics = parts.map((part) => "[" + part.tag + "]\n（在此填入四縣腔客語歌詞）\n創作方向：" +
+    part.hint + "\n可用詞彙：" + part.words);
+  byId("lyrics-template").value = [...lyrics, "[Final Chorus]\n（重唱副歌或改寫最後一句）"].join("\n\n");
+}
+
+for (const [buttonId, fieldId, label] of [
+  ["copy-style", "style-prompt", "英文提示詞"],
+  ["copy-lyrics", "lyrics-template", "歌詞模板"],
+]) {
+  byId(buttonId).addEventListener("click", (event) => copyText(byId(fieldId).value, label, event.currentTarget));
+}

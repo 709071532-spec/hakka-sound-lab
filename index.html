@@ -103,7 +103,22 @@
         </div>
       </div>
     </section>
-    <!-- Prompt -->
+    <section class="section shell" id="prompt" aria-labelledby="prompt-title">
+      <p class="eyebrow">EXPORT</p>
+      <h2 id="prompt-title">AI Music Prompt</h2>
+      <p class="section-intro">提示詞由本地模板組合引擎產生，未直接串接生成式 AI 音樂 API。外部音樂平台的客語發音可能不準確。</p>
+      <div class="prompt-grid">
+        <article class="panel prompt-panel">
+          <div class="result-heading"><h3><label for="style-prompt" lang="en">Style Prompt</label></h3><button type="button" class="button ghost" id="copy-style">複製英文提示詞</button></div>
+          <textarea id="style-prompt" lang="en" rows="10" readonly></textarea>
+        </article>
+        <article class="panel prompt-panel">
+          <div class="result-heading"><h3><label for="lyrics-template" lang="en">Lyrics Template</label></h3><button type="button" class="button ghost" id="copy-lyrics">複製歌詞模板</button></div>
+          <textarea id="lyrics-template" rows="10" readonly></textarea>
+        </article>
+      </div>
+      <div class="actions platform-links"><a class="button ghost" href="https://suno.com/">Suno 官方網站 ↗</a><a class="button ghost" href="https://www.udio.com/">Udio 官方網站 ↗</a></div>
+    </section>
     <section class="section shell" id="guide">
       <p class="eyebrow">QUICK START</p>
       <h2>從一個詞開始</h2>
