@@ -450,3 +450,78 @@ const vocabulary = [
     "verifyNote": "文化文創複合詞，依四縣腔單字讀音組合標註"
   }
 ];
+
+const themes = [
+  {
+    label: "童謠歡唱", english: "a children's sing-along with A-Zhi-Gu and Honey learning Hakka through a mountain song",
+    titles: [["共下來", "山歌"], ["哈妮", "講客話"], ["阿知牯", "好朋友"], ["大人細子", "共下來"], ["恁早", "哈妮"]],
+    words: ["恁早", "講客話", "共下來", "哈妮", "阿知牯", "盡生趣"],
+    sections: [
+      ["讓阿知牯和哈妮輪流打招呼，用一問一答引出第一句客語。", "從細人仔第一次開口的場面寫起，讓哈妮模仿一句晨間問候。"],
+      ["用一句邀請作為反覆唱句，安排大人領唱、細人仔拍手回應。", "把一句客話拆成兩個短節奏，讓兩組人交替接唱。"],
+      ["突然減少伴奏，讓阿公阿婆示範一句，再帶回大家的歌聲。", "讓害羞的孩子接過領唱，最後讓在場的人唱出同一句。"],
+    ],
+  },
+  {
+    label: "茶山採茶風情", english: "tea picking at dawn in the terraced hills of Taiwan",
+    titles: [["茶園", "日頭"], ["採茶", "山歌"], ["擂茶", "歡喜"], ["油桐花", "茶園"], ["日頭", "採茶"]],
+    words: ["茶園", "採茶", "日頭", "煞猛", "山歌", "擂茶"],
+    sections: [
+      ["描寫露水與茶簍，讓採茶動作落在規律的節拍上。", "沿著茶園的山徑寫晨光，逐行帶出葉片與手指觸碰的畫面。"],
+      ["把採茶口號唱成山坡上的呼應，輪替近處與遠處的聲音。", "用日頭升起當作反覆意象，讓副歌每行末尾都落在同一拍。"],
+      ["從忙碌轉到休息時的一碗擂茶，以香氣收束勞動的故事。", "把時間移到收工，讓空拍模仿停下雙手之後聽到的山谷回聲。"],
+    ],
+  },
+  {
+    label: "思鄉與家園", english: "returning to a Hakka hometown and remembering a family home",
+    titles: [["屋下", "月光"], ["阿婆", "山歌"], ["𠊎", "屋下"], ["阿公", "月光"], ["屋下", "恁早"]],
+    words: ["屋下", "月光", "阿婆", "阿公", "𠊎", "恁早"],
+    sections: [
+      ["從車窗外掠過的景物切入，讓一盞燈把視線引向老屋。", "以旅人第一人稱寫離家多年後，重新認出山腳下熟悉的屋頂。"],
+      ["以屋下作為回到主旋律的固定詞，讓月光串起兩地的想念。", "用簡短的問候回應一路的等待，讓合唱像門內傳來的聲音。"],
+      ["把聲音拉近，只留長輩熟悉的問候，再唱回家的意象。", "從家門前的腳步換成童年的回憶，以一道門的開合做轉折。"],
+    ],
+  },
+  {
+    label: "客庄日常與人情", english: "neighbors exchanging greetings and sharing tea at a Hakka village gathering",
+    titles: [["好朋友", "正來尞"], ["承蒙你", "好朋友"], ["擂茶", "共下來"], ["食飽吂", "歡喜"], ["客家花布", "擂茶"]],
+    words: ["食飽吂", "好朋友", "擂茶", "承蒙你", "正來尞", "歡喜"],
+    sections: [
+      ["用巷口一句寒暄帶出街坊日常，接著描寫桌邊留給來客的位置。", "從擂茶聲開場，分別描寫主人備碗與鄰居入座的動作。"],
+      ["設計一句請朋友再來坐坐的旋律，讓每次重唱都多一個人應答。", "用親切問候做副歌開頭，再用眾人齊唱的笑聲或拍手回應。"],
+      ["聚會結束時向幫忙的人道謝，從熱鬧轉到一句近距離的道別。", "轉換成客人的視角，唱出在陌生地方受到招呼的意外感動。"],
+    ],
+  },
+  {
+    label: "AI 科技與母語傳承", english: "using AI-assisted practice to help generations pass down their Hakka language",
+    titles: [["人工智慧", "講客話"], ["大人細子", "講客話"], ["哈妮", "山歌"], ["講頭知尾", "共下來"], ["阿知牯", "人工智慧"]],
+    words: ["人工智慧", "講客話", "講頭知尾", "大人細子", "哈妮", "共下來"],
+    sections: [
+      ["寫孩子用科技工具練習問候，再和長輩對話，聽見真人語調的細節。", "讓三代人輪流說同一句話，把電子提示聲當作開始練習的節拍。"],
+      ["以跨世代接唱呈現母語傳承，讓電子音色逐步加入真人合唱。", "重複一句邀請大家開口的短句，每次替換一組領唱者。"],
+      ["讓伴奏回到單一人聲，寫下長輩糾正一個讀音且孩子再次開口的瞬間。", "從機器的節拍切換到家庭的自然對話，把最後一句交給下一代。"],
+    ],
+  },
+];
+
+const genres = [
+  { label: "傳統客家山歌", english: "traditional Hakka mountain song", instruments: "erhu, bamboo flute, and light hand percussion", vocals: "open-throated call-and-response with expressive phrases", cue: "留出山歌對唱的停頓。" },
+  { label: "現代民謠", english: "modern acoustic folk", instruments: "fingerpicked acoustic guitar, upright bass, and brushed percussion", vocals: "intimate storytelling lead with soft harmonies", cue: "以木吉他分解和弦托住敘事。" },
+  { label: "輕快流行", english: "upbeat pop", instruments: "bright piano, ukulele, pop drums, and handclaps", vocals: "bright duet with a catchy group hook", cue: "把關鍵詞放在容易拍手跟唱的重拍。" },
+  { label: "Lo-Fi 抒情", english: "chill lo-fi ballad", instruments: "soft electric piano, mellow bass, and dusty drum loops", vocals: "gentle close-miked lead", cue: "留一小節空拍讓字尾自然收束。" },
+  { label: "電子民謠融合", english: "electronic folk fusion", instruments: "bamboo flute, acoustic guitar, analog synth, and electronic drums", vocals: "clear solo lead with layered ensemble responses", cue: "在民謠唱句後加入短電子聲響回應。" },
+];
+
+const moods = [
+  { label: "溫暖歡樂", english: "warm, joyful, and welcoming", bpm: 110, cue: "用明亮的上行旋律收句。" },
+  { label: "悠揚懷舊", english: "nostalgic, melodic, and wistful", bpm: 85, cue: "把最想念的詞留給長音。" },
+  { label: "活潑童趣", english: "playful, bouncy, and childlike", bpm: 122, cue: "用兩句長度相近的唱句做問答。" },
+  { label: "平靜療癒", english: "peaceful, tender, and soothing", bpm: 76, cue: "副歌句與句之間留出換氣空間。" },
+];
+
+const contexts = [
+  { label: "親子共學唱遊", english: "a family sing-along with room for a child to echo each line", cue: "從親子輪流開口的場景切入。" },
+  { label: "茶園晨光散步", english: "a morning walk through misty tea gardens", cue: "把茶園晨光與腳步聲寫進畫面。" },
+  { label: "返鄉火車旅途", english: "a train ride home through the Taiwanese countryside", cue: "讓車窗外的景物成為敘事起點。" },
+  { label: "客庄節慶聚會", english: "a lively Hakka village festival and community celebration", cue: "從客庄節慶裡人群相遇的瞬間寫起。" },
+];

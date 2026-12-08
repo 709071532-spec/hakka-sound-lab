@@ -77,7 +77,32 @@
       </div>
       <div id="empty" class="empty panel" hidden><p>沒有符合的詞彙，請試試其他關鍵字或調整篩選條件。</p><button type="button" class="button ghost" id="empty-clear">清除搜尋條件</button></div>
     </section>
-    <!-- Studio -->
+    <section class="studio-band" id="studio" aria-labelledby="studio-title">
+      <div class="section shell">
+        <p class="eyebrow">SONG STUDIO</p>
+        <h2 id="studio-title">客語歌曲創作靈感工坊</h2>
+        <p class="section-intro">挑一個想說的故事，從歌名與三段歌詞大綱開始。</p>
+        <div class="studio-grid">
+          <form id="song-settings" class="panel settings">
+            <h3>創作設定</h3>
+            <label for="theme">歌曲主題<select id="theme"></select></label>
+            <label for="genre">音樂曲風<select id="genre"></select></label>
+            <label for="mood">歌曲情緒<select id="mood"></select></label>
+            <label for="context">創作情境<select id="context"></select></label>
+            <div class="actions"><button type="submit" id="generate" class="button">重新生成</button><button type="button" id="randomize" class="button ghost">隨機靈感 <span aria-hidden="true">⤨</span></button></div>
+          </form>
+          <div class="panel song-result">
+            <h3>歌名提案</h3>
+            <p class="fine-print">拼音依詞庫逐詞列示，演唱前請核對讀音與句中變調。</p>
+            <ul id="song-titles" class="song-titles"></ul>
+            <div class="result-heading"><h3>歌詞創作大綱</h3><button class="button ghost" type="button" id="copy-outline">複製歌詞大綱</button></div>
+            <div id="song-outline" class="outline"></div>
+            <h3>推薦客語詞彙</h3>
+            <ul id="song-words" class="song-words"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
     <!-- Prompt -->
     <section class="section shell" id="guide">
       <p class="eyebrow">QUICK START</p>

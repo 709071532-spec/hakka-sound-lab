@@ -115,3 +115,78 @@ verification.addEventListener("change", renderVocabulary);
 byId("clear").addEventListener("click", clearFilters);
 byId("empty-clear").addEventListener("click", clearFilters);
 renderVocabulary();
+
+const catalog = { theme: themes, genre: genres, mood: moods, context: contexts };
+const selectionFields = Object.keys(catalog).map(byId);
+const wordsByName = new Map(vocabulary.map((word) => [word.traditional, word]));
+const sections = [
+  { tag: "Verse", label: "主歌" },
+  { tag: "Chorus", label: "副歌" },
+  { tag: "Bridge", label: "橋段" },
+];
+let revision = 0;
+let outlineText = "";
+
+for (const field of selectionFields) {
+  catalog[field.id].forEach((item, index) => field.add(new Option(item.label, index)));
+  field.addEventListener("change", () => {
+    revision = 0;
+    renderSong();
+  });
+}
+
+function describeWord(word) {
+  return word.traditional + "（" + word.hakkaPinyin + "）";
+}
+
+function renderSong() {
+  const [theme, genre, mood, context] = selectionFields.map((field) => catalog[field.id][field.selectedIndex]);
+  const titleRows = Array.from({ length: 3 }, (_, index) => {
+    const title = theme.titles[(revision + index) % theme.titles.length];
+    const entry = element("li");
+    entry.append(element("strong", title.join("・")), element("span",
+      title.map((name) => wordsByName.get(name).hakkaPinyin).join(" / "), "romanization"));
+    return entry;
+  });
+  byId("song-titles").replaceChildren(...titleRows);
+
+  const recommended = theme.words.map((name) => wordsByName.get(name));
+  const cues = [context.cue, mood.cue, genre.cue];
+  const parts = sections.map((section, index) => {
+    const variants = theme.sections[index];
+    const start = (index * 2 + revision) % recommended.length;
+    const terms = [recommended[start], recommended[(start + 1) % recommended.length]];
+    return {
+      ...section,
+      hint: variants[revision % variants.length] + cues[index],
+      words: terms.map(describeWord).join("、"),
+    };
+  });
+  byId("song-outline").replaceChildren(...parts.map((part) => {
+    const panel = element("article");
+    panel.append(element("h4", part.label + " · " + part.tag), element("p", part.hint),
+      element("p", part.words, "part-words"));
+    return panel;
+  }));
+  byId("song-words").replaceChildren(...recommended.map((word) => element("li", describeWord(word))));
+  outlineText = [theme.label + "／" + genre.label + "／" + mood.label + "／" + context.label,
+    ...parts.map((part) => "[" + part.tag + "] " + part.label + "\n" + part.hint + "\n詞彙：" + part.words)].join("\n\n");
+}
+
+byId("song-settings").addEventListener("submit", (event) => {
+  event.preventDefault();
+  revision = (revision + 1) % 30;
+  renderSong();
+});
+byId("randomize").addEventListener("click", () => {
+  const previous = selectionFields.map((field) => field.selectedIndex);
+  for (const field of selectionFields) field.selectedIndex = Math.floor(Math.random() * field.length);
+  if (selectionFields.every((field, index) => field.selectedIndex === previous[index])) {
+    const themeField = selectionFields[0];
+    themeField.selectedIndex = (themeField.selectedIndex + 1) % themeField.length;
+  }
+  revision = 0;
+  renderSong();
+});
+byId("copy-outline").addEventListener("click", (event) => copyText(outlineText, "歌詞大綱", event.currentTarget));
+renderSong();
