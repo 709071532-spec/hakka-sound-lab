@@ -4,6 +4,12 @@
 
 這是大學實作考試的靜態網頁專案，讓客語初學者、親子家庭、母語教育工作者與音樂創作者，從四縣腔詞彙查詢開始，逐步發展歌曲構想與音樂生成提示詞。
 
+## 專案與線上網站
+
+- [GitHub Repository](https://github.com/709071532-spec/hakka-sound-lab)
+- [GitHub Pages](https://709071532-spec.github.io/hakka-sound-lab/)
+- [Render 正式部署](https://hakka-sound-lab.onrender.com)
+
 ## 核心功能
 
 - **客語拼音多語對照表**提供 32 筆詞彙，可即時查詢客語詞目、四縣腔拼音、漢語拼音、英文、日文近似音和日文詞義，並依分類與查證狀態篩選。
@@ -45,18 +51,25 @@ hakka-sound-lab/
 
 提示詞和大綱由本地模板組合引擎產生。外部平台是否能準確演唱四縣腔需另行聆聽確認。
 
-## 需求分析與開發紀錄
+## AI 協作與開發紀錄
 
-Gemini 附件提供使用情境、資訊架構、驗收構想、32 筆詞彙與童謠模板範例。Codex 依使用者的實作要求建立頁面、保留原始拼音並調整查證標示，補足所有主題與曲風，實作即時互動、響應式版型及剪貼簿備援。差異與設計決策記錄於 [需求與實作對照](docs/requirements.md)。
+1. **Gemini｜需求分析。** 整理使用情境、資訊架構、驗收構想、32 筆詞彙與童謠模板範例。
+2. **Codex｜開發與本機測試。** 建立靜態頁面，保留原始拼音並標明查證狀態，補足各主題與曲風，實作即時互動、響應式版型與剪貼簿備援。設計決策見 [需求與實作對照](docs/requirements.md)。
+3. **GitHub｜版本控制與網站發布。** 將專案推送到 `main`，保留六筆原始階段性提交，並提供 GitHub Pages 線上入口。[GitHub Repository](https://github.com/709071532-spec/hakka-sound-lab) · [GitHub Pages](https://709071532-spec.github.io/hakka-sound-lab/)
+4. **Render｜正式部署。** 使用者已完成 Render Static Site 部署，正式網站已可透過 HTTPS 開啟。[Render 正式部署](https://hakka-sound-lab.onrender.com)
 
 ## GitHub 版本控制
 
-本機採 `main` 分支，依初始化、詞庫、創作、提示詞、響應式樣式、文件六個階段提交。使用 `git log --oneline` 可查閱歷史。取得遠端儲存庫授權後，可用 `git remote add origin <已確認的遠端網址>` 設定 GitHub，再用 `git push -u origin main` 推送。專案目前在本機，尚無 GitHub 專案網址。
+本機 `main` 追蹤 `origin/main`。使用 `git log --oneline` 可查閱初始化、詞庫、創作、提示詞、響應式樣式及文件等既有提交。後續可用 `git push origin main` 同步提交。[GitHub 提交紀錄](https://github.com/709071532-spec/hakka-sound-lab/commits/main/)
 
 ## Render 靜態部署
 
-取得已確認的 GitHub 儲存庫後，在 Render Dashboard 以 **New → Static Site** 連接該儲存庫。分支用 `main`，Root Directory 預設為儲存庫根目錄，Build Command 留空，Publish Directory 設為 `.`。部署成功後以 Render 提供的實際網址為準。目前尚未部署。[Render Static Sites 文件](https://render.com/docs/static-sites)
+使用者已完成正式部署。本次更新直接檢查 GitHub Pages 與 Render 首頁，兩者皆回傳 HTTP 200，且 HTML 標題包含「Hakka Sound Lab」。[GitHub Pages](https://709071532-spec.github.io/hakka-sound-lab/) · [Render 正式部署](https://hakka-sound-lab.onrender.com)
+
+如需重建部署，在 Render Dashboard 選擇 **New → Static Site**，連結專案的 GitHub 儲存庫，並選擇 `main` 分支。Root Directory 留空以使用儲存庫根目錄，Build Command 留空，Publish Directory 設為 `.`。完成設定後選擇 **Deploy Static Site**。[Render Static Sites 文件](https://render.com/docs/static-sites)
 
 ## 功能測試
 
 使用 Chrome 實測本機直接開啟與本機 HTTP 靜態服務，涵蓋 32 筆詞彙、400 組創作設定、剪貼簿與六種寬度。完整結果及未執行項目見 [測試紀錄](docs/testing.md)。
+
+本次線上檢查涵蓋首頁 HTTP 回應與 HTML 標題。遠端 HTTPS 的完整互動驗收、Safari、Firefox、實體手機、`file://` 剪貼簿權限矩陣、逐筆客語官方查證及外部音樂平台發音驗證仍待進行。
